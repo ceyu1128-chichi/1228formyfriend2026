@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>1228 生日快樂</title>
+<meta name="claude:search" content="An interactive birthday card page. Two hand-drawn characters stand side by side; tapping a doodle (red string, bone, heart) changes both of their poses and speech bubbles, and trying all three unlocks a birthday illustration. White page with a charcoal tray of doodle buttons. Also: birthday website, 生日賀圖, 互動賀卡.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Iansui&display=swap">
+<style>
+:root{color-scheme:light;--ink:#2a282c;--suit:#434343;--red:#ce2c36;--pink:#ffc3bf;--mint:#93ebdd;--gold:#fbd87f}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:#fff;color:var(--ink);font:18px/1.5 Iansui,"LXGW WenKai TC","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip;display:grid;grid-template:auto minmax(0,1fr) auto/minmax(0,1fr);min-height:560px}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:4px solid var(--gold);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:relative;z-index:1;padding:clamp(16px,3vh,32px) 16px 0;text-align:center}
+h1{margin:0;font-size:clamp(38px,6vh,52px);line-height:1.05;font-weight:400;font-family:"Gochi Hand",Iansui,cursive}
+header p{margin:6px 0 0}
+main{container-type:size;position:relative;overflow-x:clip}
+#pair{position:absolute;bottom:-1px;left:50%;translate:-50% 0;width:min(100cqw,(100cqh - 62px)*1.663);aspect-ratio:3496/2102;display:flex}
+@media(max-width:600px){#pair{width:min(116cqw,(100cqh - 62px)*1.663)}}
+.who{position:relative;flex:1;transform-origin:50% 100%}
+.who img{position:absolute;inset:0;width:100%;height:100%;visibility:hidden}
+.who img.on{visibility:visible}
+.who q{position:absolute;z-index:1;left:48%;bottom:calc(100% + 12px);translate:-50% 0;quotes:none;white-space:nowrap;font:clamp(21px,2.6vw,30px)/1.1 "Gochi Hand",Iansui,cursive;padding:6px 16px 7px;background:#fff;border:2.5px solid var(--ink);border-radius:22px 16px 24px 15px/16px 22px 15px 20px}
+.who q::after{content:"";position:absolute;left:50%;bottom:-8px;width:12px;height:12px;background:#fff;border:solid var(--ink);border-width:0 2.5px 2.5px 0;transform:rotate(45deg) skew(12deg,12deg)}
+#g q{bottom:calc(96% + 8px)}
+@media(max-width:600px){.who q{font-size:18px;padding-inline:11px}#g q{left:56%}#g q::after{left:36%}#f q{left:42%}#f q::after{left:58%}}
+.pop{animation:pop .42s cubic-bezier(.3,.7,.3,1)}
+@keyframes pop{0%{transform:scale(1.03,.94)}45%{transform:scale(.99,1.025)}100%{transform:none}}
+.bit{position:fixed;z-index:5;pointer-events:none;left:0;top:0;width:64px;height:64px;object-fit:contain}
+</style>
+<header>
+  <h1 lang="en">Happy Birthday</h1>
+  <p id="say" aria-live="polite">選一個給他們</p>
+</header>
+<main>
+  <div id="pair">
+    <div class="who" id="g"></div>
+    <div class="who" id="f"></div>
+  </div>
+</main>
+
+<style>
+nav{background:var(--suit);padding:clamp(14px,2.4vh,24px) 16px;display:grid;grid-template-columns:repeat(4,minmax(0,132px)) minmax(0,190px);gap:14px;justify-content:center}
+nav button{height:clamp(84px,14vh,116px);background:#fff;border:0;border-radius:18px 14px 20px 13px/14px 20px 13px 18px;padding:12px;display:grid;place-items:center;transition:translate .15s,background .15s}
+nav button:nth-child(even){border-radius:13px 20px 14px 18px/19px 13px 18px 14px}
+nav img{width:100%;height:100%;object-fit:contain;overflow:hidden}
+nav button:hover:not(:disabled){translate:0 -5px}
+nav button:active:not(:disabled){translate:0 2px}
+nav [aria-pressed=true]{box-shadow:0 0 0 5px var(--gold)}
+#gift{grid-template-columns:auto auto;gap:10px;justify-content:center;font-size:20px}
+#gift svg{width:52px;height:56px}
+#gift:disabled{background:none;color:#fff;box-shadow:inset 0 0 0 2px #9a9a9a;cursor:default}
+#gift.ready{background:var(--pink);animation:nudge 1.6s ease-in-out infinite}
+@keyframes nudge{0%,60%,100%{rotate:0deg}68%{rotate:-4deg}76%{rotate:4deg}84%{rotate:-3deg}92%{rotate:2deg}}
+@media(max-width:600px){nav{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}#gift{grid-column:1/-1;height:72px}#gift svg{height:46px}}
+</style>
+<nav aria-label="道具">
+  <button data-i="0" aria-pressed="true" aria-label="插圖1，回到原本的樣子"><img src="0.png" alt=""></button>
+  <button data-i="1" aria-pressed="false" aria-label="紅線"><img src="1.png" alt=""></button>
+  <button data-i="2" aria-pressed="false" aria-label="骨頭"><img src="2.png" alt=""></button>
+  <button data-i="3" aria-pressed="false" aria-label="愛心"><img src="3.png" alt=""></button>
+  <button id="gift" disabled>
+    <svg viewBox="0 0 52 56" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 27 7.500 52 45 51 46 26M3 17l46-2 .6 10.500L3.500 27ZM22 17l.8 34M30 16l.6 35M26 15C20 1 8 3 11 10c2 4 9 5 15 5C31 1 44 1 42 8c-1 5-9 7-16 7"/></svg>
+    <span id="left">還差 3 個</span>
+  </button>
+</nav>
+
+<style>
+dialog .bit{z-index:1}
+dialog{border:0;padding:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;background:var(--mint);color:var(--ink);overflow:hidden}
+dialog[open]{display:grid;grid-template-rows:minmax(0,1fr) auto;justify-items:center;gap:16px;padding:24px 16px 20px}
+dialog::before{content:"";position:absolute;inset:58% 0 0;background:var(--pink)}
+#art{position:relative;z-index:6;align-self:center;width:min(100% - 24px,(100dvh - 140px)*.8315);height:auto;border-radius:6px;box-shadow:0 0 0 10px #fff;rotate:-1.2deg}
+dialog[open] #art{animation:up .7s cubic-bezier(.2,.9,.3,1.1)}
+@keyframes up{from{transform:translateY(110vh) rotate(9deg)}}
+#back{position:relative;z-index:6;min-height:48px;padding:0 28px;border:0;border-radius:18px 14px 20px 13px/14px 20px 13px 18px;background:var(--ink);color:#fff}
+</style>
+<dialog id="card" aria-label="生日賀圖">
+  <img id="art" src="1228.webp" width="1500" height="1804" alt="粉色長髮、戴著小皇冠的角色揮手，旁邊寫著 HAPPY Birthday 2026 12/28">
+  <button id="back">回去當同人女</button>
+</dialog>
+
+<script>
+{
+const $=i=>document.getElementById(i), calm=matchMedia('(prefers-reduced-motion:reduce)');
+const btns=[...document.querySelectorAll('nav [data-i]')], seen=new Set();
+const alts={
+  g:['Grox 微笑','他手上纏著紅線','他牽著鎖鏈，瞇眼想著某隻小動物','他被飛來的愛心打中'],
+  f:['戴皇冠的 Froggy 微笑','他被紅線一圈圈纏住','他戴著骨頭項圈，一臉無奈','他閉眼笑著丟出愛心']};
+// 台詞：順序是 插圖1、紅線、骨頭、愛心（g = Grox，f = Froggy）
+const lines={
+  g:['Aight bet','gotcha, bro','hell yeah','AYO CHILLLLL!!'],
+  f:['ribbit','bro what the FUCK','bark... bark... ribbit','catch, bro!']};
+for(const w of ['g','f']) $(w).innerHTML=`<q lang="en">${lines[w][0]}</q>`+alts[w].map((a,i)=>`<img src="${w}${i}.webp" alt="${a}"${i?'':' class="on"'}>`).join('');
+
+// 把小圖示從 (x,y) 飛到 (x2,y2)
+const fly=(i,x,y,x2,y2,o)=>{
+  const b=new Image();b.src=i+'.png';b.alt='';b.className='bit';
+  (o.into||document.body).append(b);
+  const at=(x,y,s,r)=>`translate(${x-32}px,${y-32}px) scale(${s}) rotate(${r}deg)`;
+  const a=b.animate([{transform:at(x,y,o.s0,0),opacity:1},{transform:at(x2,y2,o.s1,o.r||0),opacity:o.fade?0:1}],
+    {duration:o.ms,delay:o.wait||0,easing:o.ease||'ease-out',fill:'both'});
+  return a.finished.then(()=>b.remove(),()=>b.remove());
+};
+const burst=i=>{
+  const r=$('pair').getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height*.4;
+  for(let k=0;k<12;k++){
+    const a=k/12*Math.PI*2+Math.random()*.4,d=r.width*(.16+Math.random()*.2);
+    fly(i,x,y,x+Math.cos(a)*d,y+Math.sin(a)*d*.7,{s0:.5,s1:.7+Math.random()*.5,r:Math.random()*160-80,ms:700+Math.random()*400,fade:1});
+  }
+};
+const show=i=>{
+  for(const w of ['g','f']){
+    $(w).querySelector('q').textContent=lines[w][i];
+    $(w).querySelectorAll('img').forEach((m,k)=>m.classList.toggle('on',k===i));
+    $(w).classList.remove('pop');void $(w).offsetWidth;$(w).classList.add('pop');
+  }
+};
+let turn=0;
+const give=async i=>{
+  const me=++turn;
+  btns.forEach((b,k)=>b.setAttribute('aria-pressed',k===i));
+  if(i&&!calm.matches){
+    const b=btns[i].getBoundingClientRect(),r=$('pair').getBoundingClientRect();
+    await fly(i,b.left+b.width/2,b.top+b.height/2,r.left+r.width/2,r.top+r.height*.4,{s0:1.2,s1:2,r:20,ms:320,ease:'ease-in'});
+    if(me===turn)burst(i);
+  }
+  if(me===turn)show(i);
+  if(i&&!seen.has(i)){
+    seen.add(i);
+    const n=3-seen.size;
+    $('left').textContent=n?`還差 ${n} 個`:'打開禮物';
+    if(!n){$('gift').disabled=false;$('gift').classList.add('ready');$('say').textContent='看看我極限畫好的東西';}
+  }
+};
+btns.forEach((b,i)=>b.addEventListener('click',()=>give(i)));
+
+const rain=()=>{
+  if(calm.matches)return;
+  for(let k=0;k<26;k++){
+    const x=Math.random()*innerWidth;
+    fly([1,2,3,3][k%4],x,-60,x+Math.random()*120-60,innerHeight+80,{into:$('card'),s0:.7,s1:.9,r:Math.random()*500-250,ms:2600+Math.random()*2200,wait:300+Math.random()*1800,ease:'linear'});
+  }
+};
+$('gift').addEventListener('click',()=>{$('gift').classList.remove('ready');$('gift').style.background='var(--pink)';$('card').showModal();rain();});
+$('back').addEventListener('click',()=>$('card').close());
+}
+</script>
+</body>
+</html>
